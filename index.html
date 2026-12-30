@@ -187,6 +187,42 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+
+
+/* Employer services: alternating fly-in cards with a soft fade-out on scroll away. */
+.employer-group .group-title {
+  opacity: 0;
+  transform: translateX(-34px);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.75,.25,1);
+}
+.employer-group .group-title.employer-visible { opacity: 1; transform: translateX(0); }
+.employer-group .card.reveal {
+  opacity: 0;
+  translate: none;
+  transform: translateX(var(--employer-enter, 42px)) translateY(8px) scale(.985);
+  transition: opacity .65s ease, transform .75s cubic-bezier(.2,.75,.25,1), box-shadow .18s ease;
+  transition-delay: 0ms;
+}
+.employer-group .card.reveal.employer-visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0) scale(1);
+}
+.employer-group .card:nth-child(odd) { --employer-enter: -48px; }
+.employer-group .card:nth-child(even) { --employer-enter: 48px; }
+.employer-group .card:nth-child(2) { transition-delay: 70ms; }
+.employer-group .card:nth-child(3) { transition-delay: 140ms; }
+.employer-group .card:nth-child(4) { transition-delay: 210ms; }
+.employer-group .card:nth-child(5) { transition-delay: 280ms; }
+.employer-group .card:nth-child(6) { transition-delay: 350ms; }
+.employer-group .card:nth-child(7) { transition-delay: 420ms; }
+.employer-group .card:nth-child(8) { transition-delay: 490ms; }
+.employer-group .card:nth-child(9) { transition-delay: 560ms; }
+@media (prefers-reduced-motion: reduce) {
+  .employer-group .group-title, .employer-group .card.reveal {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+}
+
 /* ResourcesCorp HR — Black & Gold brand finish */
 :root { color-scheme: light; }
 body { background: var(--bg); }
@@ -289,15 +325,29 @@ footer { background: #171512; border-top: 1px solid #80652F; }
 .bubble button { position: absolute; top: 2px; right: 6px; border: 0; background: none; cursor: pointer; font-size: 1.1rem; color: var(--muted); }
 .mascot { border: 0; background: none; padding: 0; cursor: pointer; animation: float 4s ease-in-out infinite; }
 .mascot:hover { scale: 1.1; }
-.mascot svg { filter: drop-shadow(0 8px 12px rgba(0,0,0,.22)); }
-.mascot .wave-arm { transform-origin: 67px 73px; animation: wave 3s ease-in-out infinite; }
+.arm { transform-origin: 66px 70px; animation: wave 2.6s ease-in-out infinite; }
+.eyes { transform-origin: 45px 36px; animation: wink 4s infinite; }
 footer { padding-bottom: 130px; }
 @keyframes blink { 50% { transform: scale(.7); } }
 @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 75% { transform: translateY(-7px); } }
 @keyframes search { 33% { transform: translate(5px,-3px); } 66% { transform: translate(-5px,2px); } }
-@keyframes wave { 0%, 55%, 100% { transform: rotate(0); } 65%, 82% { transform: rotate(-15deg); } 74%, 90% { transform: rotate(7deg); } }
+@keyframes wave { 0%, 50%, 100% { transform: rotate(0); } 60%, 80% { transform: rotate(-22deg); } 70%, 90% { transform: rotate(10deg); } }
+@keyframes wink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @media (max-width: 920px) { .filters { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
-@media (max-width: 640px) { .mascot svg { width: 78px; height: auto; } .bubble { max-width: 180px; margin-bottom: 40px; } }
+@media (max-width: 640px) { .mascot svg { width: 64px; height: auto; } .bubble { max-width: 180px; margin-bottom: 40px; } }
+.pet { position: fixed; left: 0; top: 0; width: 52px; height: 60px; z-index: 19; pointer-events: none; display: none; }
+.pet.on { display: block; }
+.pet svg { overflow: visible; animation: float 2.4s ease-in-out infinite; }
+.wing { transform-box: fill-box; transform-origin: top center; }
+.pet.fly .wing-l { animation: flapL .28s ease-in-out infinite alternate; }
+.pet.fly .wing-r { animation: flapR .28s ease-in-out infinite alternate; }
+.lids { transform-origin: 32px 25px; animation: wink 3.5s infinite; }
+.zz { opacity: 0; font: 700 13px var(--f-mono); fill: #92743A; }
+.pet.sleep .zz { animation: snooze 2s ease-in-out infinite; }
+.pet.sleep .lids { animation: none; transform: scaleY(.1); }
+@keyframes flapL { to { transform: rotate(45deg); } }
+@keyframes flapR { to { transform: rotate(-45deg); } }
+@keyframes snooze { 50% { opacity: 1; transform: translate(4px,-6px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; translate: 0 0; }
@@ -441,7 +491,7 @@ footer { padding-bottom: 130px; }
         </div>
       </div>
 
-      <div class="group">
+      <div class="group employer-group">
         <div class="group-title"><h3>For employers and HR teams</h3><span class="eyebrow">Hiring teams</span></div>
         <div class="cards">
           <article class="card">
@@ -578,8 +628,8 @@ footer { padding-bottom: 130px; }
           <label for="f-name">Your name
             <input id="f-name" name="name" type="text" autocomplete="name" required>
           </label>
-          <label for="f-reach">Phone number
-            <input id="f-reach" name="reach" type="tel" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" autocomplete="tel" placeholder="Enter 10-digit mobile number" required>
+          <label for="f-reach">Phone or email
+            <input id="f-reach" name="reach" type="text" autocomplete="off" required>
           </label>
         </div>
         <div class="row">
@@ -630,37 +680,40 @@ footer { padding-bottom: 130px; }
 </footer>
 
 <div class="buddy" id="buddy">
-  <p class="bubble" id="bubble"><span id="say" aria-live="polite">Hi there! Are you looking for a job, or hiring?</span><button type="button" id="hush" aria-label="Close message">&times;</button></p>
-  <button type="button" class="mascot" id="mascot" aria-label="Get help from our friendly HR assistant">
-    <svg width="104" height="128" viewBox="0 0 104 128" role="img" aria-label="Friendly HR assistant in a black business suit">
-      <defs>
-        <linearGradient id="suitGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34302A"/><stop offset="1" stop-color="#141311"/></linearGradient>
-        <linearGradient id="skinGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD9B2"/><stop offset="1" stop-color="#D99569"/></linearGradient>
-        <linearGradient id="hairGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70402A"/><stop offset="1" stop-color="#24150F"/></linearGradient>
-      </defs>
-      <!-- hair and head -->
-      <path d="M20 49C13 22 29 5 52 6c25 0 38 19 33 48l-7 24H23z" fill="url(#hairGold)"/>
-      <ellipse cx="52" cy="42" rx="26" ry="31" fill="url(#skinGold)"/>
-      <path d="M27 35C25 14 41 5 57 8c15 2 24 14 22 29-6-3-11-10-13-17-10 10-24 13-39 15z" fill="url(#hairGold)"/>
-      <path d="M30 35q-5 17 1 27M74 33q8 16 1 29" fill="none" stroke="#48291D" stroke-width="5" stroke-linecap="round"/>
-      <!-- friendly face -->
-      <ellipse cx="42" cy="42" rx="4" ry="5.5" fill="#3A241B"/><ellipse cx="62" cy="42" rx="4" ry="5.5" fill="#3A241B"/>
-      <circle cx="43" cy="40" r="1.4" fill="#fff"/><circle cx="63" cy="40" r="1.4" fill="#fff"/>
-      <path d="M46 56q7 7 14 0" fill="none" stroke="#9D4D42" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="34" cy="53" r="5" fill="#E99B83" opacity=".55"/><circle cx="70" cy="53" r="5" fill="#E99B83" opacity=".55"/>
-      <!-- suit body -->
-      <path d="M24 82q2-12 17-14h22q15 2 17 14l8 43H16z" fill="url(#suitGold)" stroke="#0D0C0A" stroke-width="2"/>
-      <path d="M41 68l11 15 11-15 7 57H34z" fill="#FFF8EB"/>
-      <path d="M52 81l-6 8 6 27 6-27z" fill="#C9A44C"/>
-      <path d="M40 70l12 13-10 10-9-20zM64 70L52 83l10 10 9-20z" fill="#24211D"/>
-      <path d="M25 84l-13 25q-3 7 4 9l17-22M79 84l13 25q3 7-4 9L71 96" fill="none" stroke="#24211D" stroke-width="10" stroke-linecap="round"/>
-      <!-- welcoming raised hand -->
-      <g class="wave-arm"><path d="M83 89q10-10 12-22" fill="none" stroke="#24211D" stroke-width="9" stroke-linecap="round"/><path d="M92 66q-2-8 2-11 4-1 4 6l2-8q3-3 5 1l-1 11q-2 9-10 10z" fill="url(#skinGold)"/></g>
-      <circle cx="68" cy="89" r="4" fill="#C9A44C"/><path d="M66 87l2 2 3-4" fill="none" stroke="#171512" stroke-width="1.3"/>
+  <p class="bubble" id="bubble"><span id="say" aria-live="polite">Hello! I can help you find the right HR service.</span><button type="button" id="hush" aria-label="Close message">&times;</button></p>
+  <button type="button" class="mascot" id="mascot" aria-label="Get help from our robot assistant">
+    <svg width="90" height="110" viewBox="0 0 90 110" aria-hidden="true">
+      <!-- Small, neutral robot assistant in a tailored business suit -->
+      <path class="arm" d="M65 75q17-8 16-25" fill="none" stroke="#B9B7B0" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="81" cy="48" r="5" fill="#C9A44C" stroke="#171512" stroke-width="2"/>
+      <path d="M20 108V79q0-18 25-18t25 18v29z" fill="#252522" stroke="#171512" stroke-width="2"/>
+      <path d="M34 64l11 13 11-13 8 8-10 13-9-5-9 5-10-13z" fill="#F7F4ED"/>
+      <path d="M45 77l-5 7 5 18 5-18z" fill="#C9A44C"/>
+      <path d="M27 84l-7 24h12l5-19M63 84l7 24H58l-5-19" fill="#33332F"/>
+      <path d="M45 10v8" stroke="#8B8982" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="45" cy="8" r="4" fill="#C9A44C" stroke="#171512" stroke-width="1.5"/>
+      <rect x="19" y="18" width="52" height="43" rx="13" fill="#D9D8D2" stroke="#252522" stroke-width="3"/>
+      <rect x="25" y="25" width="40" height="27" rx="8" fill="#252C32"/>
+      <g class="eyes" fill="#D8B65C"><circle cx="36" cy="38" r="3.2"/><circle cx="54" cy="38" r="3.2"/></g>
+      <path d="M38 46q7 5 14 0" fill="none" stroke="#D8B65C" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="18" cy="40" r="4" fill="#C9A44C"/><circle cx="72" cy="40" r="4" fill="#C9A44C"/>
+      <path d="M31 61l14 12 14-12" fill="none" stroke="#C9A44C" stroke-width="2"/>
     </svg>
   </button>
 </div>
 
+<div class="pet" id="pet" aria-hidden="true">
+  <svg width="52" height="60" viewBox="0 0 64 74" aria-hidden="true">
+    <path d="M17 45q-8-3-9-13" fill="none" stroke="#B9B7B0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M20 43V31q0-8 12-8t12 8v12l-12 8z" fill="#D9D8D2" stroke="#252522" stroke-width="2"/>
+    <rect x="24" y="29" width="16" height="11" rx="4" fill="#252C32"/>
+    <g class="lids" fill="#D8B65C"><circle cx="29" cy="34" r="1.5"/><circle cx="35" cy="34" r="1.5"/></g>
+    <path d="M32 19v-5" stroke="#8B8982" stroke-width="2"/><circle cx="32" cy="12" r="3" fill="#C9A44C"/>
+    <path d="M15 72V52q0-7 17-7t17 7v20z" fill="#252522" stroke="#171512" stroke-width="2"/>
+    <path d="M23 48l9 9 9-9 4 5-8 9-5-3-5 3-8-9z" fill="#F7F4ED"/>
+    <path d="M32 57l-3 4 3 10 3-10z" fill="#C9A44C"/>
+  </svg>
+</div>
 
 <script>
   // Business contact details
@@ -678,21 +731,13 @@ footer { padding-bottom: 130px; }
 
     var form = document.getElementById("enquiry");
     var err = document.getElementById("err");
-    var reachInput = document.getElementById("f-reach");
-    reachInput.addEventListener("input", function () {
-      this.value = this.value.replace(/\D/g, "").slice(0, 10);
-    });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = form.elements.name.value.trim();
       var reach = form.elements.reach.value.trim();
       if (!name || !reach) {
-        err.textContent = "Please add your name and 10-digit phone number so we can reply.";
-        return;
-      }
-      if (!/^[0-9]{10}$/.test(reach)) {
-        err.textContent = "Please enter a valid 10-digit phone number using numbers only.";
+        err.textContent = "Please add your name and a phone number or email so we can reply.";
         return;
       }
       err.textContent = "";
@@ -758,6 +803,19 @@ footer { padding-bottom: 130px; }
         el.classList.add("reveal");
         seen.observe(el);
       });
+
+      // Employer cards animate in from alternating sides and fade out when they leave view.
+      var employerGroup = document.querySelector("#services .employer-group");
+      if (employerGroup) {
+        var employerObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle("employer-visible", entry.isIntersecting);
+          });
+        }, { threshold: 0.16, rootMargin: "0px 0px -35px 0px" });
+        employerGroup.querySelectorAll(".group-title, .card").forEach(function (el) {
+          employerObserver.observe(el);
+        });
+      }
     }
   })();
   (function () {
@@ -800,7 +858,32 @@ footer { padding-bottom: 130px; }
         .observe(document.getElementById("enquiry"));
     }
   })();
-
+  (function () {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var pet = document.getElementById("pet");
+    var x = 0, y = 0, tx = 0, ty = 0, frame = 0, nap;
+    function step() {
+      var dx = tx - x, dy = ty - y;
+      x += dx * 0.09; y += dy * 0.09;
+      var tilt = Math.max(-15, Math.min(15, dx * 0.08));
+      pet.style.transform = "translate(" + x + "px," + y + "px) rotate(" + tilt + "deg)";
+      var moving = Math.abs(dx) + Math.abs(dy) > 2;
+      pet.classList.toggle("fly", moving);
+      frame = moving ? requestAnimationFrame(step) : 0;
+    }
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      tx = Math.min(e.clientX + 24, window.innerWidth - 60);
+      ty = Math.min(e.clientY + 20, window.innerHeight - 68);
+      if (!pet.classList.contains("on")) { x = tx; y = ty; pet.classList.add("on"); }
+      pet.classList.remove("sleep");
+      clearTimeout(nap);
+      nap = setTimeout(function () { pet.classList.add("sleep"); }, 4000);
+      if (!frame) frame = requestAnimationFrame(step);
+    });
+    document.documentElement.addEventListener("mouseleave", function () { pet.classList.remove("on"); });
+  })();
 </script>
 </body>
 </html>
