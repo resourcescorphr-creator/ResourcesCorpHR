@@ -371,6 +371,7 @@ footer { padding-bottom: 130px; }
 .site-qr-card a { color:#E6C56E; font-weight:700; overflow-wrap:anywhere; }
 .site-qr-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:15px; }
 .site-qr-actions a { display:inline-block; padding:10px 14px; border:1px solid #C9A44C; border-radius:999px; text-decoration:none; }
+.site-qr-share { display:inline-block; padding:10px 14px; border:1px solid #C9A44C; border-radius:999px; background:#C9A44C; color:#171717; font:inherit; font-weight:700; cursor:pointer; }
 @media (max-width:480px) { .site-qr-card { padding:18px; } .site-qr-card img { width:176px; height:176px; } }
 
 </style>
@@ -829,7 +830,7 @@ footer { padding-bottom: 130px; }
       <a href="https://resourcescorphr.vercel.app/#contact">resourcescorphr.vercel.app</a>
       <div class="site-qr-actions">
         <a href="https://resourcescorphr.vercel.app/#contact" target="_blank" rel="noopener">Open website</a>
-        <a href="data:image/png;base64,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" download="ResourcesCorp-HR-Website-QR.png">Save QR code</a>
+        <button type="button" id="share-website-btn" class="site-qr-share">Share website</button>
       </div>
     </div>
   </section>
@@ -982,6 +983,34 @@ footer { padding-bottom: 130px; }
       new IntersectionObserver(function (en) { buddy.hidden = en[0].isIntersecting; }, { threshold: 0.2 })
         .observe(document.getElementById("enquiry"));
     }
+  })();
+
+
+  (function () {
+    var button = document.getElementById("share-website-btn");
+    if (!button) return;
+    var shareData = {
+      title: "ResourcesCorp HR",
+      text: "Visit ResourcesCorp HR for recruitment, career and HR support.",
+      url: "https://resourcescorphr.vercel.app/#contact"
+    };
+    button.addEventListener("click", async function () {
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareData.url);
+          button.textContent = "Link copied!";
+          setTimeout(function () { button.textContent = "Share website"; }, 2200);
+        } else {
+          window.prompt("Copy this website link:", shareData.url);
+        }
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          window.prompt("Copy this website link:", shareData.url);
+        }
+      }
+    });
   })();
 
 </script>
