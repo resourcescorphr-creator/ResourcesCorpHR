@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ResourcesCorp HR</title>
+<title>ResourcesCorp HR | Recruitment, Payroll, BGV & HR Support</title>
+<meta name="description" content="ResourcesCorp HR provides recruitment support, resume writing, C2C and full-time marketing, background verification, payroll support, HR documentation, training and career guidance.">
+<meta name="keywords" content="HR services India, recruitment support, resume writing, background verification, BGV, payroll support, HR documentation, C2C marketing, career guidance">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#171512">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ResourcesCorp HR | HR services, payroll and placements">
+<meta property="og:description" content="Practical HR support for employers, job seekers, consultants and staffing firms.">
+<meta property="og:site_name" content="ResourcesCorp HR">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: a working HR desk. Hero pairs the pitch with two sample documents (offer letter, verification report); services split by who they serve; a dark band for commitments; enquiry form closes the page. */
@@ -308,7 +316,66 @@ footer { padding-bottom: 130px; }
   .js .reveal { opacity: 1; translate: 0 0; }
 }
 
+
+/* Growth, conversion and mobile enhancements */
+.enhance-section { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); }
+.stats-grid, .price-grid, .job-grid, .knowledge-grid, .review-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:28px; }
+.stat-card, .price-card, .info-card, .review-card, .article-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px; min-width:0; }
+.stat-number { display:block; font:800 clamp(1.8rem,4vw,2.7rem) var(--f-display); color:#92743A; line-height:1.1; }
+.stat-card p, .price-card p, .info-card p, .review-card p, .article-card p { color:var(--muted); margin:10px 0 0; }
+.price-card.featured { border:2px solid var(--accent); box-shadow:0 12px 30px rgba(40,30,10,.08); }
+.price-card h3, .info-card h3, .article-card h3 { margin:0 0 8px; font:700 1.2rem var(--f-display); }
+.price-label { display:inline-block; margin:10px 0; color:#806126; font-weight:700; }
+.price-card ul { padding-left:20px; color:var(--muted); }
+.price-card li { margin:7px 0; }
+.section-actions { margin-top:24px; display:flex; flex-wrap:wrap; gap:12px; }
+.review-card .review-note { font-size:.9rem; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; margin-top:16px; }
+.faq-list { max-width:900px; margin:28px auto 0; }
+.faq-list details { background:var(--surface); border:1px solid var(--line); border-radius:10px; margin:10px 0; padding:16px 18px; }
+.faq-list summary { cursor:pointer; font-weight:700; }
+.faq-list details p { color:var(--muted); margin:12px 0 0; }
+.article-card a { color:#806126; font-weight:700; text-decoration-thickness:1px; text-underline-offset:3px; }
+.whatsapp-link { display:inline-flex; align-items:center; justify-content:center; gap:9px; background:#1f6b45; color:white; border-radius:999px; padding:12px 18px; font-weight:700; text-decoration:none; }
+.whatsapp-float { position:fixed; left:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:19; width:54px; height:54px; display:grid; place-items:center; border-radius:50%; background:#1f6b45; color:white; box-shadow:0 6px 20px rgba(0,0,0,.22); text-decoration:none; font-size:1.55rem; }
+.whatsapp-float:focus-visible, .whatsapp-link:focus-visible, .faq-list summary:focus-visible { outline:3px solid #C9A44C; outline-offset:3px; }
+.small-disclaimer { color:var(--muted); font-size:.86rem; margin-top:14px; }
+.site-header { position:relative; }
+@media (max-width:760px) {
+  .stats-grid, .price-grid, .job-grid, .knowledge-grid, .review-grid { grid-template-columns:1fr; }
+  .enhance-section { padding:44px 0; }
+  .stat-card, .price-card, .info-card, .review-card, .article-card { padding:18px; }
+  .section-actions .btn, .section-actions .whatsapp-link { width:100%; text-align:center; }
+  .whatsapp-float { width:48px; height:48px; left:10px; bottom:calc(10px + env(safe-area-inset-bottom,0px)); }
+  .buddy { right:8px; bottom:calc(8px + env(safe-area-inset-bottom,0px)); }
+  .mascot img { width:76px; height:114px; }
+  .bubble { max-width:160px; font-size:.78rem; margin-bottom:30px; }
+  .site-header .bar { flex-wrap:wrap; }
+  .site-header nav { width:100%; justify-content:space-between; flex-wrap:wrap; }
+  .site-header nav a { font-size:.82rem; }
+  .ticker span { font-size:.76rem; padding-right:24px; }
+  .footer-nav { flex-wrap:wrap; gap:12px; }
+}
+@media (max-width:390px) {
+  .brand { max-width:100%; }
+  .hero h1 { font-size:clamp(2rem,10vw,3rem); }
+  .audience { flex-wrap:wrap; }
+}
+
 </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "ResourcesCorp HR",
+  "description": "HR services, recruitment support, resume writing, payroll support, background verification coordination, HR documentation and career guidance.",
+  "email": "resourcescorphr@gmail.com",
+  "telephone": "+91-8369360343",
+  "areaServed": "India",
+  "serviceType": ["Recruitment support", "Resume writing", "Payroll support", "Background verification coordination", "HR documentation", "Career guidance", "Training"]
+}
+</script>
+
 </head>
 <body>
 <header class="site-header">
@@ -564,6 +631,106 @@ footer { padding-bottom: 130px; }
     </div>
   </section>
 
+
+  <section id="results" class="enhance-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Experience that supports every step</p>
+        <h2>Practical HR experience, human guidance</h2>
+        <p>Support built around real hiring conversations, candidate preparation and day-to-day HR needs.</p>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><strong class="stat-number">10+ years</strong><h3>HR experience</h3><p>Experienced HR support across people processes and documentation.</p></article>
+        <article class="stat-card"><strong class="stat-number">1,500+</strong><h3>Interview experience</h3><p>Interview experience informing practical preparation and career guidance.</p></article>
+        <article class="stat-card"><strong class="stat-number">End-to-end</strong><h3>People support</h3><p>Help for job seekers, consultants, employers and staffing partners.</p></article>
+      </div>
+      <p class="small-disclaimer">Experience figures describe professional experience and are not a guarantee of hiring or placement outcomes.</p>
+    </div>
+  </section>
+
+  <section id="openings" class="enhance-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Career opportunities</p>
+        <h2>Looking for your next role?</h2>
+        <p>Contact us to ask about current opportunities or share your profile for consideration against suitable requirements.</p>
+      </div>
+      <div class="job-grid">
+        <article class="info-card"><h3>Job seekers</h3><p>Share your resume, preferred role, location and experience. We can review your profile for relevant opportunities.</p></article>
+        <article class="info-card"><h3>Consultants</h3><p>Tell us your skills, work authorisation, availability and preferred engagement type.</p></article>
+        <article class="info-card"><h3>Hiring teams</h3><p>Send your role requirements, must-have skills, location and hiring timeline.</p></article>
+      </div>
+      <div class="section-actions">
+        <a class="btn" href="#contact">Share your profile / requirement</a>
+        <a class="whatsapp-link" href="https://wa.me/918369360343?text=Hello%20ResourcesCorp%20HR%2C%20I%20would%20like%20to%20ask%20about%20career%20opportunities." target="_blank" rel="noopener">WhatsApp about opportunities</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="enhance-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Clear scope, tailored quote</p>
+        <h2>Service packages</h2>
+        <p>Every requirement is different. Share the scope and we will confirm the deliverables, timeline and fee before work begins.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card"><h3>Career support</h3><span class="price-label">Custom quote</span><p>For candidates and consultants.</p><ul><li>Resume and LinkedIn profile support</li><li>Interview and salary coaching</li><li>Career transition guidance</li></ul><a class="ask" href="#contact">Request a quote →</a></article>
+        <article class="price-card featured"><h3>HR documentation</h3><span class="price-label">Custom quote</span><p>For growing teams and employers.</p><ul><li>Offer and appointment letters</li><li>Policies and employee documents</li><li>Employee lifecycle support</li></ul><a class="ask" href="#contact">Request a quote →</a></article>
+        <article class="price-card"><h3>Business HR support</h3><span class="price-label">Custom quote</span><p>For ongoing or project-based needs.</p><ul><li>Payroll and compliance support</li><li>Hiring and BGV coordination</li><li>Part-time HR support and training</li></ul><a class="ask" href="#contact">Request a quote →</a></article>
+      </div>
+      <p class="small-disclaimer">Fees depend on volume, complexity, location, turnaround time and applicable third-party verification charges. No fixed market rate is implied.</p>
+    </div>
+  </section>
+
+  <section id="testimonials" class="enhance-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Trust is earned</p>
+        <h2>Client and candidate feedback</h2>
+        <p>We want this section to reflect genuine experiences, not invented reviews.</p>
+      </div>
+      <div class="review-grid">
+        <article class="review-card"><h3>Share your experience</h3><p>Have we helped with a resume, interview, hiring process or HR document? Your honest feedback can help others understand the experience.</p><p class="review-note">Testimonials will be published only with the contributor's permission.</p></article>
+        <article class="review-card"><h3>For employers</h3><p>Tell us what worked well and where our support made your HR process clearer or easier.</p><p class="review-note">Company names and identifying details will be used only with approval.</p></article>
+        <article class="review-card"><h3>For candidates</h3><p>Share feedback about your preparation, communication and support experience.</p><p class="review-note">No placement or interview outcome is guaranteed.</p></article>
+      </div>
+      <div class="section-actions"><a class="btn ghost" href="#contact">Send feedback</a></div>
+    </div>
+  </section>
+
+  <section id="faq" class="enhance-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Frequently asked questions</p>
+        <h2>Good to know before you enquire</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>Do you support both job seekers and employers?</summary><p>Yes. Services include candidate support such as resumes and interview coaching, as well as employer support such as hiring, payroll, BGV coordination and HR documentation.</p></details>
+        <details><summary>How do I get a quote?</summary><p>Choose the service in the enquiry form and describe the scope, volume and timeline. We will confirm the requirements and share a quote before starting.</p></details>
+        <details><summary>How long does a resume or HR document take?</summary><p>Turnaround depends on the complexity and the information supplied. We confirm an expected delivery date after reviewing your requirement.</p></details>
+        <details><summary>Can you help with background verification?</summary><p>We can coordinate agreed employment, education, identity and address checks. The scope, consent and applicable third-party process are confirmed before checks begin.</p></details>
+        <details><summary>Do you guarantee interviews or placements?</summary><p>No. We provide profile support, outreach and preparation, but hiring decisions and interview outcomes are made by employers.</p></details>
+        <details><summary>How is my personal information handled?</summary><p>Please share only information needed for the requested service. Sensitive documents should be provided through an agreed, secure channel after the scope is confirmed.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" class="enhance-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">HR knowledge centre</p>
+        <h2>Useful guidance for work and hiring</h2>
+        <p>Short practical reads for candidates, consultants and people teams.</p>
+      </div>
+      <div class="knowledge-grid">
+        <article class="article-card"><h3>Build a resume recruiters can scan</h3><p>Use clear role titles, measurable outcomes, relevant skills and keywords that accurately match the job description.</p><a href="#contact">Get resume support →</a></article>
+        <article class="article-card"><h3>Prepare for an IT interview</h3><p>Review the role requirements, prepare project examples, practise explaining decisions and prepare thoughtful questions.</p><a href="#contact">Ask about interview coaching →</a></article>
+        <article class="article-card"><h3>Get ready for background verification</h3><p>Keep employment dates, education details and supporting documents consistent. Ask what checks are required and how your data will be handled.</p><a href="#contact">Ask about BGV →</a></article>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap contact-grid">
       <div>
@@ -571,6 +738,11 @@ footer { padding-bottom: 130px; }
         <h2>Tell us what you need</h2>
         <p class="copy">Describe the service and the timeline. We will reply with scope, what we need from you and a delivery date.</p>
         <div class="direct" id="direct" hidden></div>
+
+        <div class="section-actions">
+          <a class="whatsapp-link" href="https://wa.me/918369360343?text=Hello%20ResourcesCorp%20HR%2C%20I%20would%20like%20to%20discuss%20an%20HR%20service." target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+
       </div>
 
       <form id="enquiry" novalidate>
@@ -631,9 +803,14 @@ footer { padding-bottom: 130px; }
     <a href="#services">Services</a>
     <a href="#process">Process</a>
     <a href="#commitments">Why Us</a>
+    <a href="#openings">Jobs</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQs</a>
     <a class="btn" href="#contact">Get in Touch</a>
   </nav>
 </footer>
+
+<a class="whatsapp-float" href="https://wa.me/918369360343?text=Hello%20ResourcesCorp%20HR" target="_blank" rel="noopener" aria-label="Chat with ResourcesCorp HR on WhatsApp" title="Chat on WhatsApp">✆</a>
 
 <div class="buddy" id="buddy">
   <p class="bubble" id="bubble"><span id="say" aria-live="polite">Hi there! Are you looking for a job, or hiring?</span><button type="button" id="hush" aria-label="Close message">&times;</button></p>
@@ -645,7 +822,7 @@ footer { padding-bottom: 130px; }
 
 <script>
   // Business contact details
-  var CONTACT = { email: "resourcescorphr@gmail.com", phone: "" };
+  var CONTACT = { email: "resourcescorphr@gmail.com", phone: "8369360343" };
 
   (function () {
     var y = document.getElementById("yr");
